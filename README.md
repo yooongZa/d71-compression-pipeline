@@ -53,43 +53,7 @@ v2를 다시 승인했을 때도 이전 버전 파일에는 v1이 남아 있었�
 
 ![로컬에서 테스트와 정상 데이터 검사를 실행한 결과](screenshots/04-ci.jpg)
 
-## 실습 범위
 
-이번 실습에서는 실습용으로 만든 데이터로 모델 교체 가능 여부를 판단하고, 승인한 버전을 파일에 기록한 뒤 이전 버전 기록을 복구했다. GPU 성능 측정, 원격 GitHub Actions 실행, 실제 서버 배포는 이번 실습에 포함하지 않았다.
+## 실행 환경
 
-실제 배포 시에는 모델 파일 경로와 읽기 권한을 확인해야 한다. 이전 버전으로 복구한 뒤에는 `/health` 응답과 로드된 모델 ID를 확인하고, 예시 질문을 보내 응답을 확인해야 한다.
-
-## 실행 방법
-
-Apple Silicon Mac의 Docker(Linux ARM64) 환경에서 Python 3.12.16과 JupyterLab 4.6.6을 사용했다. 실습 노트북은 `D71_Compression_Pipeline.ipynb`다. 저장된 평가 결과로 테스트와 모델 교체 기준 검사를 다시 실행하려면 저장소 폴더에서 아래 명령을 실행한다.
-
-```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install 'pytest==9.2.0'
-cd work_d71
-python -m pytest -q test_contracts.py test_my_boundary.py
-python release_cli.py --pair cases/pass/pair.json --rules rules.json --check-only
-```
-
-<details>
-<summary>Docker에서 노트북 전체 실행하기</summary>
-
-Docker를 실행한 뒤 저장소 폴더에서 아래 명령을 차례로 실행한다. 첫 번째 명령은 이 컴퓨터에서 사용할 노트북 접속 주소와 토큰을 생성한다.
-
-```sh
-python3 - <<'PY'
-import json
-from pathlib import Path
-notebook = json.loads(Path('D71_Compression_Pipeline.ipynb').read_text())
-cell = next(c for c in notebook['cells'] if c['metadata'].get('lesson_role') == 'docker_bootstrap')
-exec(''.join(cell['source']))
-PY
-cd local_d71
-docker build --platform linux/arm64 -t course-d71-notebook:arm64 .
-docker compose up --no-build -d --wait
-```
-
-출력된 주소로 접속해 노트북을 열고 `Kernel → Restart Kernel and Run All Cells`를 선택한다. 실습이 끝나면 `local_d71` 폴더에서 `docker compose stop`을 실행해 컨테이너를 중지한다.
-
-</details>
+Apple Silicon Mac의 Docker(Linux ARM64) 환경에서 Python 3.12.16과 JupyterLab 4.6.6을 사용했다. 실습 노트북은 `D71_Compression_Pipeline.ipynb`다. 
