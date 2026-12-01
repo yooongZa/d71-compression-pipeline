@@ -1,0 +1,86 @@
+[
+  {
+    "case": "pass",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": true,
+      "reasons": []
+    }
+  },
+  {
+    "case": "same_total_flip",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [
+      "Q1"
+    ],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "맞음 → 틀림: Q1"
+      ]
+    }
+  },
+  {
+    "case": "missing_weight",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "후보 가중치 크기가 없거나 잘못됐습니다."
+      ]
+    }
+  },
+  {
+    "case": "different_questions",
+    "comparable": false,
+    "reasons": [
+      "측정 조건 불일치: question_hash"
+    ],
+    "base_correct": null,
+    "candidate_correct": null,
+    "flips": null,
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "측정 조건 불일치: question_hash"
+      ]
+    }
+  },
+  {
+    "case": "slow",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "실패 건수와 응답 시간 기준을 모두 만족한 운용 조건이 없습니다."
+      ]
+    }
+  },
+  {
+    "case": "next_pass",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": true,
+      "reasons": []
+    }
+  }
+]

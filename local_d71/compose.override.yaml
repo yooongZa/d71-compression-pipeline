@@ -1,0 +1,4 @@
+services:
+  notebook:
+    platform: linux/arm64
+    image: course-d71-notebook:arm64

@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "test_contracts.py",
+    "test_my_boundary.py"
+  ],
+  "source_hashes": {
+    "result_checks.py": "86e20954ae856d1a5ab6ba6c8bc905efc4e260b3e4ec54f0f154447b637d2793",
+    "release_policy.py": "960b54d41394c2176d2bfe216ded8268c33c1e805a32936d3717c351f3e4bb62",
+    "release_pipeline.py": "e8f747c0d8b25921bdc5eb076d0b474dc289efb426effdbfb9ff0b4668bb7250",
+    "test_contracts.py": "0f768fe4e37ea4d70ddb97ee103f2aae2af24c331b336dfb868b571dbb44a9b5",
+    "test_my_boundary.py": "1dd180f0af20d62636e4ecc7fadea6bff07016f0b902e36d7316b463875482db"
+  }
+}

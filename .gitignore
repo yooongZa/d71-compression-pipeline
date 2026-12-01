@@ -1,0 +1,6 @@
+local_d71/.env
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.venv/
